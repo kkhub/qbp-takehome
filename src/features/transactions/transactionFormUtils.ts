@@ -1,4 +1,4 @@
-import { TRANSACTION_CATEGORIES, type TransactionCategory } from '../../types'
+import { TRANSACTION_CATEGORIES, type Transaction, type TransactionCategory } from '../../types'
 
 export interface TransactionFormValues {
   merchant: string
@@ -15,9 +15,11 @@ export interface TransactionFormErrors {
   date?: string
 }
 
+type ValidatedValues = TransactionFormValues & { category: TransactionCategory }
+
 type ValidationResult =
   | { valid: false; errors: TransactionFormErrors }
-  | { valid: true; values: TransactionFormValues & { category: TransactionCategory } }
+  | { valid: true; values: ValidatedValues }
 
 function validateAmount(amount: string): string | undefined {
   if (!amount) return 'Enter an amount'
@@ -51,4 +53,15 @@ export function validateTransactionForm(values: TransactionFormValues): Validati
 
   if (!category || Object.keys(errors).length > 0) return { valid: false, errors }
   return { valid: true, values: { ...values, merchant, category } }
+}
+
+export function createTransaction(values: ValidatedValues): Transaction {
+  const amount = Number(values.amount)
+  return {
+    id: crypto.randomUUID(),
+    merchant: values.merchant,
+    category: values.category,
+    date: values.date,
+    amount: values.direction === 'debit' ? -amount : amount,
+  }
 }

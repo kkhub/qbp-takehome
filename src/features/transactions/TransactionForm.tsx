@@ -1,6 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useAppDispatch } from '../../app/hooks'
 import { TRANSACTION_CATEGORIES } from '../../types'
+import { addTransaction } from './transactionsSlice'
 import {
+  createTransaction,
   validateTransactionForm,
   type TransactionFormErrors,
   type TransactionFormValues,
@@ -25,6 +28,7 @@ interface Props {
 }
 
 export function TransactionForm({ onCancel }: Props) {
+  const dispatch = useAppDispatch()
   const [values, setValues] = useState(createInitialFormValues)
   const [errors, setErrors] = useState<TransactionFormErrors>({})
 
@@ -51,11 +55,17 @@ export function TransactionForm({ onCancel }: Props) {
     event.preventDefault()
     const form = event.currentTarget
     const result = validateTransactionForm(values)
-    setErrors(result.valid ? {} : result.errors)
     if (!result.valid) {
+      setErrors(result.errors)
       // Wait for React to associate the new error messages before moving focus.
       requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+      return
     }
+
+    const transaction = createTransaction(result.values)
+    dispatch(addTransaction(transaction))
+    setErrors({})
+    setValues((current) => ({ ...current, merchant: '', amount: '' }))
   }
 
   return (

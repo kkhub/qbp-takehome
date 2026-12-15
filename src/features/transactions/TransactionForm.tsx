@@ -71,26 +71,30 @@ export function TransactionForm({ onCancel }: Props) {
   return (
     <form className="transaction-form" noValidate onSubmit={handleSubmit}>
       <h2>Add transaction</h2>
-      <label>
-        Merchant
-        <input type="text" {...fieldProps('merchant')} />
-      </label>
-      {errors.merchant && <p id="merchant-error">{errors.merchant}</p>}
+      <div className="form-field">
+        <label>
+          Merchant
+          <input type="text" {...fieldProps('merchant')} />
+        </label>
+        {errors.merchant && <p id="merchant-error">{errors.merchant}</p>}
+      </div>
 
-      <label>
-        Category
-        <select {...fieldProps('category')}>
-          <option value="">Select category</option>
-          {TRANSACTION_CATEGORIES.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
-      </label>
-      {errors.category && <p id="category-error">{errors.category}</p>}
+      <div className="form-field">
+        <label>
+          Category
+          <select {...fieldProps('category')}>
+            <option value="">Select category</option>
+            {TRANSACTION_CATEGORIES.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </label>
+        {errors.category && <p id="category-error">{errors.category}</p>}
+      </div>
 
-      <fieldset>
+      <fieldset className="direction-options">
         <legend>Transaction direction</legend>
         {(['debit', 'credit'] as const).map((direction) => (
           <label key={direction}>
@@ -106,22 +110,31 @@ export function TransactionForm({ onCancel }: Props) {
         ))}
       </fieldset>
 
-      <label>
-        Amount (USD)
-        <input type="text" inputMode="decimal" {...fieldProps('amount')} />
-      </label>
-      {errors.amount && <p id="amount-error">{errors.amount}</p>}
+      <div className="amount-date">
+        <div className="form-field">
+          <label>
+            Amount (USD)
+            <input type="text" inputMode="decimal" {...fieldProps('amount')} />
+          </label>
+          {errors.amount && <p id="amount-error">{errors.amount}</p>}
+        </div>
 
-      <label>
-        Date
-        <input type="date" {...fieldProps('date')} />
-      </label>
-      {errors.date && <p id="date-error">{errors.date}</p>}
-
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
-      <button type="submit">Add transaction</button>
+        <div className="form-field">
+          <label>
+            Date
+            <input type="date" {...fieldProps('date')} />
+          </label>
+          {errors.date && <p id="date-error">{errors.date}</p>}
+        </div>
+      </div>
+      <div className="form-actions">
+        <button className="button" type="button" onClick={onCancel}>
+          Cancel
+        </button>
+        <button className="button button-primary" type="submit">
+          Add transaction
+        </button>
+      </div>
     </form>
   )
 }

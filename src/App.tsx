@@ -8,10 +8,16 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Transactions</h1>
-        <p className="subtitle">All transactions</p>
+        <div>
+          <h1>Transactions</h1>
+          <p className="subtitle">All transactions</p>
+        </div>
         {!isFormOpen && (
-          <button type="button" onClick={() => setIsFormOpen(true)}>
+          <button
+            className="button button-primary"
+            type="button"
+            onClick={() => setIsFormOpen(true)}
+          >
             + Add transaction
           </button>
         )}

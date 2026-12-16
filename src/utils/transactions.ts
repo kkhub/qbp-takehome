@@ -14,6 +14,16 @@ export function filterByCategory(
   return transactions.filter((transaction) => selectedCategories.includes(transaction.category))
 }
 
+export function filterByMerchant(
+  transactions: readonly Transaction[],
+  searchQuery: string,
+): readonly Transaction[] {
+  const query = searchQuery.trim().toLowerCase()
+  if (!query) return transactions
+
+  return transactions.filter((transaction) => transaction.merchant.toLowerCase().includes(query))
+}
+
 // Cheap enough to call on every render — do not store the result in state.
 export function groupByDay(transactions: readonly Transaction[]): DayBucket[] {
   const groups = new Map<string, Transaction[]>()

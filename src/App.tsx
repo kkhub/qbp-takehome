@@ -10,7 +10,7 @@ export default function App() {
       <header className="app-header">
         <div>
           <h1>Transactions</h1>
-          <p className="subtitle">All transactions</p>
+          <p className="subtitle">Transaction history</p>
         </div>
         {!isFormOpen && (
           <button

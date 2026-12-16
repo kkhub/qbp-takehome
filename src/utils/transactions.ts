@@ -1,8 +1,17 @@
-import type { Transaction } from '../types'
+import type { Transaction, TransactionCategory } from '../types'
 
 export interface DayBucket {
   date: string
   transactions: Transaction[]
+}
+
+export function filterByCategory(
+  transactions: readonly Transaction[],
+  selectedCategories: readonly TransactionCategory[],
+): readonly Transaction[] {
+  if (selectedCategories.length === 0) return transactions
+
+  return transactions.filter((transaction) => selectedCategories.includes(transaction.category))
 }
 
 // Cheap enough to call on every render — do not store the result in state.

@@ -65,6 +65,7 @@ body,
   gap: 20px;
 }
 
+.category-filter details,
 .transaction-form,
 .empty-state,
 .day-group {
@@ -112,6 +113,7 @@ body,
 .button:focus-visible,
 .delete-transaction-button:focus-visible,
 .empty-state h2:focus-visible,
+.category-filter :focus-visible,
 .transaction-form :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
@@ -235,6 +237,92 @@ body,
   .amount-date {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.category-filter {
+  font-size: 15px;
+}
+
+.category-filter summary,
+.category-filter button,
+.category-filter label {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.category-filter summary {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.category-filter summary::marker {
+  color: var(--color-primary);
+}
+
+.category-filter fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  min-width: 0;
+  margin: 0 8px 8px;
+  padding: 0;
+  border: 0;
+}
+
+.category-filter legend {
+  padding: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.category-filter button,
+.category-filter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.category-filter button {
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-hover);
+  font: inherit;
+  font-weight: 600;
+}
+
+.category-filter fieldset button {
+  grid-column: 1 / -1;
+}
+
+.category-filter input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.category-selections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.category-selections button[aria-label] {
+  padding-inline: 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 24px;
+  background: #edf9f1;
+}
+
+.category-filter summary:hover,
+.category-filter label:hover,
+.category-filter button:hover {
+  background: var(--color-border);
 }
 
 .day-header {

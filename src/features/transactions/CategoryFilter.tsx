@@ -64,7 +64,7 @@ export function CategoryFilter({ selectedCategories, onChange }: Props) {
               onChange([])
             }}
           >
-            Clear filters
+            Clear categories
           </button>
         </div>
       )}

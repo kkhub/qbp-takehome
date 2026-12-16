@@ -2,18 +2,21 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { DayGroup } from '../../components/DayGroup'
 import type { TransactionCategory } from '../../types'
-import { filterByCategory, groupByDay } from '../../utils/transactions'
+import { filterByCategory, filterByMerchant, groupByDay } from '../../utils/transactions'
 import { CategoryFilter } from './CategoryFilter'
 import { DeleteTransactionDialog } from './DeleteTransactionDialog'
+import { MerchantSearch } from './MerchantSearch'
 import { removeTransaction } from './transactionsSlice'
 
 export function TransactionList() {
   const dispatch = useAppDispatch()
+  const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategories, setSelectedCategories] = useState<TransactionCategory[]>([])
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const focusTarget = useRef<string | null>(null)
   const transactions = useAppSelector((state) => state.transactions.transactions)
-  const visibleTransactions = filterByCategory(transactions, selectedCategories)
+  const categoryMatches = filterByCategory(transactions, selectedCategories)
+  const visibleTransactions = filterByMerchant(categoryMatches, searchQuery)
   const grouped = groupByDay(visibleTransactions)
   const pendingTransaction = transactions.find((transaction) => transaction.id === pendingDeleteId)
 
@@ -23,6 +26,12 @@ export function TransactionList() {
       focusTarget.current = null
     }
   }, [transactions])
+
+  function clearAllFilters() {
+    setSearchQuery('')
+    setSelectedCategories([])
+    document.querySelector<HTMLInputElement>('.merchant-search input')?.focus()
+  }
 
   function handleConfirmDelete() {
     if (!pendingTransaction) return
@@ -50,13 +59,17 @@ export function TransactionList() {
 
   return (
     <>
+      <MerchantSearch searchQuery={searchQuery} onChange={setSearchQuery} />
       <CategoryFilter selectedCategories={selectedCategories} onChange={setSelectedCategories} />
       {grouped.length === 0 && (
         <div className="empty-state">
           <h2 id="empty-transactions" tabIndex={-1}>
             No matching transactions
           </h2>
-          <p>Choose another category or clear filters to see all transactions.</p>
+          <p>Try a different merchant or category.</p>
+          <button className="button" type="button" onClick={clearAllFilters}>
+            Clear all filters
+          </button>
         </div>
       )}
       {grouped.map(({ date, transactions: dayTransactions }) => (

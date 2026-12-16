@@ -113,6 +113,7 @@ body,
 .button:focus-visible,
 .delete-transaction-button:focus-visible,
 .empty-state h2:focus-visible,
+.merchant-search :focus-visible,
 .category-filter :focus-visible,
 .transaction-form :focus-visible {
   outline: 3px solid var(--color-focus);
@@ -134,12 +135,14 @@ body,
   letter-spacing: -0.01em;
 }
 
+.merchant-search label,
 .form-field label {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 
+.merchant-search input,
 .form-field input,
 .form-field select {
   width: 100%;
@@ -237,6 +240,38 @@ body,
   .amount-date {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.merchant-search {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.merchant-search label {
+  flex: 1;
+  min-width: 0;
+}
+
+.merchant-search button {
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-primary-hover);
+  font: inherit;
+  cursor: pointer;
+}
+
+.merchant-search button:hover {
+  background: var(--color-border);
+}
+
+.empty-state .button {
+  margin-top: 16px;
 }
 
 .category-filter {

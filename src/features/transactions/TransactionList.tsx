@@ -1,16 +1,20 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { DayGroup } from '../../components/DayGroup'
-import { groupByDay } from '../../utils/transactions'
+import type { TransactionCategory } from '../../types'
+import { filterByCategory, groupByDay } from '../../utils/transactions'
+import { CategoryFilter } from './CategoryFilter'
 import { DeleteTransactionDialog } from './DeleteTransactionDialog'
 import { removeTransaction } from './transactionsSlice'
 
 export function TransactionList() {
   const dispatch = useAppDispatch()
+  const [selectedCategories, setSelectedCategories] = useState<TransactionCategory[]>([])
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const focusTarget = useRef<string | null>(null)
   const transactions = useAppSelector((state) => state.transactions.transactions)
-  const grouped = groupByDay(transactions)
+  const visibleTransactions = filterByCategory(transactions, selectedCategories)
+  const grouped = groupByDay(visibleTransactions)
   const pendingTransaction = transactions.find((transaction) => transaction.id === pendingDeleteId)
 
   useLayoutEffect(() => {
@@ -46,6 +50,15 @@ export function TransactionList() {
 
   return (
     <>
+      <CategoryFilter selectedCategories={selectedCategories} onChange={setSelectedCategories} />
+      {grouped.length === 0 && (
+        <div className="empty-state">
+          <h2 id="empty-transactions" tabIndex={-1}>
+            No matching transactions
+          </h2>
+          <p>Choose another category or clear filters to see all transactions.</p>
+        </div>
+      )}
       {grouped.map(({ date, transactions: dayTransactions }) => (
         <DayGroup
           key={date}
